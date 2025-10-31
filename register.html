@@ -1,0 +1,232 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Register</title>
+    <link rel="stylesheet" href="register.css">
+</head>
+<body>
+    <div class="register-container">
+        <div class="register-header">
+            <div class="logo">🛍️</div>
+            <h1>Create Account</h1>
+            <p>Join ShopEase and start shopping</p>
+        </div>
+
+        <div class="register-form">
+            <div class="error-message message" id="errorMessage"></div>
+            <div class="success-message message" id="successMessage"></div>
+            
+            <form id="registerForm">
+                <div class="form-group">
+                    <label class="form-label">Full Name</label>
+                    <input type="text" id="username" name="username" class="form-input" 
+                           placeholder="Enter your full name" required minlength="3" maxlength="50">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" id="email" name="email" class="form-input" 
+                           placeholder="Enter your email address" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Phone Number (Optional)</label>
+                    <input type="tel" id="phone" name="phone" class="form-input" 
+                           placeholder="Enter your phone number" pattern="[0-9+\-\s()]{10,20}">
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">Password</label>
+                    <input type="password" id="password" name="password" class="form-input" 
+                           placeholder="Create a strong password" required minlength="8">
+                    <div class="password-requirements">
+                        Password must be at least 8 characters long
+                    </div>
+                </div>
+                
+                <div class="form-checkbox">
+                    <input type="checkbox" id="terms" name="acceptTerms" required>
+                    <label for="terms">
+                        I agree to the <a href="#" target="_blank">Terms of Service</a> 
+                        and <a href="#" target="_blank">Privacy Policy</a>
+                    </label>
+                </div>
+                
+                <button type="submit" class="form-submit" id="submitBtn">
+                    Create Account
+                </button>
+            </form>
+            
+            <div class="login-link">
+                <p>Already have an account? <a href="login.html">Sign in here</a></p>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Enhanced registration script with better error handling and debugging
+        document.getElementById('registerForm').addEventListener('submit', async (event) => {
+            event.preventDefault();
+            
+            console.log('🚀 Registration form submitted');
+
+            // Get form elements
+            const username = document.getElementById('username').value.trim();
+            const email = document.getElementById('email').value.trim();
+            const phone = document.getElementById('phone').value.trim();
+            const password = document.getElementById('password').value;
+            const terms = document.getElementById('terms').checked;
+
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            const submitBtn = document.getElementById('submitBtn');
+
+            // Reset messages
+            hideMessages();
+
+            console.log('📋 Form data:', { username, email, phone: phone || 'not provided', passwordLength: password.length, termsAccepted: terms });
+
+            // Client-side validation
+            if (!username || username.length < 3) {
+                showError('Full name must be at least 3 characters long.');
+                return;
+            }
+
+            if (!email) {
+                showError('Email address is required.');
+                return;
+            }
+
+            if (!isValidEmail(email)) {
+                showError('Please enter a valid email address.');
+                return;
+            }
+
+            if (!password || password.length < 8) {
+                showError('Password must be at least 8 characters long.');
+                return;
+            }
+
+            if (!terms) {
+                showError('You must agree to the Terms of Service and Privacy Policy.');
+                return;
+            }
+
+            // Show loading state
+            const originalText = submitBtn.innerHTML;
+            submitBtn.disabled = true;
+            submitBtn.innerHTML = '⏳ Creating Account...';
+
+            try {
+                console.log('📤 Sending registration request to server...');
+                
+                const registrationData = {
+                    username: username,
+                    name: username,  
+                    email: email,
+                    phone: phone || null,
+                    password: password
+                };
+
+                console.log('📦 Registration payload:', { ...registrationData, password: '[HIDDEN]' });
+
+                const response = await fetch('/register', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify(registrationData)
+                });
+
+                console.log('📨 Server response status:', response.status);
+
+                const data = await response.json();
+                console.log('📄 Server response data:', data);
+
+                if (response.ok) {
+                    // Success
+                    console.log('✅ Registration successful!');
+                    showSuccess(data.message || 'Account created successfully! Redirecting to login...');
+                    
+                    // Reset form
+                    document.getElementById('registerForm').reset();
+
+                    // Redirect to login page after 2 seconds
+                    setTimeout(() => {
+                        console.log('🔄 Redirecting to login page...');
+                        window.location.href = 'login.html';
+                    }, 2000);
+
+                } else {
+                    // Server returned an error
+                    console.log('❌ Registration failed:', data.error || data.message);
+                    showError(data.error || data.message || 'Registration failed. Please try again.');
+                }
+
+            } catch (error) {
+                // Network or other errors
+                console.error('💥 Registration error:', error);
+                showError('Unable to connect to the server. Please check your internet connection and try again.');
+            } finally {
+                // Restore button state
+                submitBtn.disabled = false;
+                submitBtn.innerHTML = originalText;
+            }
+        });
+
+        // Helper functions
+        function hideMessages() {
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+            
+            successMessage.style.display = 'none';
+            errorMessage.style.display = 'none';
+            successMessage.textContent = '';
+            errorMessage.textContent = '';
+        }
+
+        function showError(message) {
+            const errorMessage = document.getElementById('errorMessage');
+            errorMessage.textContent = message;
+            errorMessage.style.display = 'block';
+            
+            // Scroll to top to show the error
+            errorMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function showSuccess(message) {
+            const successMessage = document.getElementById('successMessage');
+            successMessage.textContent = message;
+            successMessage.style.display = 'block';
+            
+            // Scroll to top to show the success message
+            successMessage.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function isValidEmail(email) {
+            const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            return emailRegex.test(email);
+        }
+
+        // Test server connection on page load
+        window.addEventListener('load', async () => {
+            try {
+                console.log('🔍 Testing server connection...');
+                const response = await fetch('/health');
+                if (response.ok) {
+                    const data = await response.json();
+                    console.log('✅ Server is running:', data);
+                } else {
+                    console.warn('⚠️ Server health check failed');
+                }
+            } catch (error) {
+                console.error('❌ Cannot connect to server:', error);
+                // Don't show error message immediately on page load
+                // showError('Cannot connect to server. Please make sure the server is running.');
+            }
+        });
+    </script>
+</body>
+</html>

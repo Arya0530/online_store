@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEase - Add New Product</title>
+    <link rel="stylesheet" href="produk.css">
+</head>
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="logo">ShopEase</div>
+        <nav>
+            <ul class="nav-links">
+                <li><a href="toko_online.html">Home</a></li>
+                <li><a href="dash.html">Dashboard</a></li>
+                <li><a href="add_product.html">Products</a></li>
+            </ul>
+        </nav>
+        <div class="user-info">
+            <span>Hi, arya 👋</span>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <div class="breadcrumb">
+            <a href="dash.html">← Back to Dashboard</a>
+        </div>
+
+        <div class="page-header">
+            <h1>Add New Product</h1>
+            <p>Fill in the details to add a new product to your store</p>
+        </div>
+
+        <div class="form-container">
+            <div class="form-header">
+                <h2>Product Information</h2>
+                <p>Provide accurate details to help customers find your product</p>
+            </div>
+
+            <div class="form-content">
+                <div class="success-message" id="successMessage">
+                    ✅ Product added successfully!
+                </div>
+
+                <div class="error-message" id="errorMessage">
+                    ❌ Please fill in all required fields.
+                </div>
+
+                <form id="productForm">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label for="productName">Product Name <span class="required">*</span></label>
+                            <input type="text" id="productName" name="productName" class="form-input" placeholder="Enter product name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="category">Category <span class="required">*</span></label>
+                            <select id="category" name="category" class="form-input" required>
+                                <option value="">Select category</option>
+                                <option value="electronics">Electronics</option>
+                                <option value="clothing">Clothing</option>
+                                <option value="home">Home & Garden</option>
+                                <option value="books">Books</option>
+                                <option value="sports">Sports</option>
+                                <option value="beauty">Beauty</option>
+                                <option value="toys">Toys</option>
+                                <option value="other">Other</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="price">Price ($) <span class="required">*</span></label>
+                            <input type="number" id="price" name="price" class="form-input" placeholder="0.00" min="0" step="0.01" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="stock">Stock Quantity <span class="required">*</span></label>
+                            <input type="number" id="stock" name="stock" class="form-input" placeholder="0" min="0" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="brand">Brand</label>
+                            <input type="text" id="brand" name="brand" class="form-input" placeholder="Enter brand name">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="condition">Condition <span class="required">*</span></label>
+                            <select id="condition" name="condition" class="form-input" required>
+                                <option value="">Select condition</option>
+                                <option value="new">New</option>
+                                <option value="like-new">Like New</option>
+                                <option value="good">Good</option>
+                                <option value="fair">Fair</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="description">Description <span class="required">*</span></label>
+                            <textarea id="description" name="description" class="form-input" placeholder="Describe your product in detail..." required></textarea>
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="tags">Tags (comma separated)</label>
+                            <input type="text" id="tags" name="tags" class="form-input" placeholder="e.g., wireless, bluetooth, portable">
+                        </div>
+
+                        <div class="form-group full-width">
+                            <label for="productImage">Product Image <span class="required">*</span></label>
+                            <div class="image-upload" id="imageUpload">
+                                <div class="upload-icon">📷</div>
+                                <div class="upload-text">Click to upload or drag and drop</div>
+                                <div class="upload-subtext">PNG, JPG, GIF up to 5MB</div>
+                                <input type="file" id="productImage" name="productImage" class="file-input" accept="image/*" required>
+                            </div>
+                            <img id="imagePreview" class="image-preview" alt="Product preview">
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="resetForm()">
+                            🔄 Reset
+                        </button>
+                        <button type="submit" class="btn btn-primary">
+                            ✨ Create Product
+                        </button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>🛍️ ShopEase</h3>
+                <p>Your one-stop shop for quality products at affordable prices.</p>
+                <div class="social-links">
+                    <a href="#" title="Instagram">📷</a>
+                    <a href="#" title="Twitter">🐦</a>
+                    <a href="#" title="Facebook">📘</a>
+                </div>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="toko_online.html">Home</a></li>
+                    <li><a href="dash.html">Dashboard</a></li>
+                    <li><a href="add_product.html">Products</a></li>
+                </ul>
+            </div>
+            
+            <div class="footer-section">
+                <h3>Contact</h3>
+                <p>123 Shop Street<br>
+                Marketville, MV 12345<br><br>
+                Email: info@shopease.com<br>
+                Phone: (123) 456-7890</p>
+            </div>
+        </div>
+        
+        <div class="footer-bottom">
+            <p>© 2025 ShopEase. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // Image upload functionality
+        const imageUpload = document.getElementById('imageUpload');
+        const fileInput = document.getElementById('productImage');
+        const imagePreview = document.getElementById('imagePreview');
+
+        imageUpload.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        imageUpload.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            imageUpload.classList.add('dragover');
+        });
+
+        imageUpload.addEventListener('dragleave', () => {
+            imageUpload.classList.remove('dragover');
+        });
+
+        imageUpload.addEventListener('drop', (e) => {
+            e.preventDefault();
+            imageUpload.classList.remove('dragover');
+            const files = e.dataTransfer.files;
+            if (files.length > 0) {
+                handleFileSelect(files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                handleFileSelect(e.target.files[0]);
+            }
+        });
+
+        function handleFileSelect(file) {
+            if (file.type.startsWith('image/')) {
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    imagePreview.src = e.target.result;
+                    imagePreview.style.display = 'block';
+                    imageUpload.querySelector('.upload-text').textContent = file.name;
+                    imageUpload.querySelector('.upload-subtext').textContent = 'Click to change image';
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        // Form submission
+        document.getElementById('productForm').addEventListener('submit', (e) => {
+            e.preventDefault();
+            
+            // Basic validation
+            const requiredFields = ['productName', 'category', 'price', 'stock', 'condition', 'description', 'productImage'];
+            let isValid = true;
+            
+            requiredFields.forEach(field => {
+                const input = document.getElementById(field);
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.style.borderColor = '#ef4444';
+                } else {
+                    input.style.borderColor = '#e5e7eb';
+                }
+            });
+
+            const successMessage = document.getElementById('successMessage');
+            const errorMessage = document.getElementById('errorMessage');
+
+            if (isValid) {
+                successMessage.style.display = 'block';
+                errorMessage.style.display = 'none';
+                
+                // Simulate form submission
+                setTimeout(() => {
+                    successMessage.style.display = 'none';
+                    resetForm();
+                }, 3000);
+            } else {
+                errorMessage.style.display = 'block';
+                successMessage.style.display = 'none';
+            }
+        });
+
+        // Reset form function
+        function resetForm() {
+            document.getElementById('productForm').reset();
+            imagePreview.style.display = 'none';
+            imageUpload.querySelector('.upload-text').textContent = 'Click to upload or drag and drop';
+            imageUpload.querySelector('.upload-subtext').textContent = 'PNG, JPG, GIF up to 5MB';
+            
+            // Reset border colors
+            const inputs = document.querySelectorAll('.form-input');
+            inputs.forEach(input => {
+                input.style.borderColor = '#e5e7eb';
+            });
+        }
+    </script>
+</body>
+</html>
